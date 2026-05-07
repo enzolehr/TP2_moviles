@@ -1,0 +1,168 @@
+/* ================================================
+   TP N°2 — Programación III — Custom CSS
+   Blazor WebAssembly Stand-Alone
+   ================================================ */
+
+/* ---- Layout principal ---- */
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 641px) {
+    .page {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+}
+
+/* ---- Sidebar / Navegación ---- */
+.sidebar {
+    background: linear-gradient(180deg, #0d6efd 0%, #0a58ca 100%);
+    color: white;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+    margin: 2px 8px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.sidebar .nav-link .bi {
+    font-size: 1.1rem;
+}
+
+.nav-scrollable {
+    height: calc(100vh - 3.5rem);
+    overflow-y: auto;
+    padding-top: 1rem;
+}
+
+/* ---- Top row ---- */
+.top-row {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* ---- Content ---- */
+.content {
+    padding-top: 1.5rem;
+}
+
+main {
+    flex: 1;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-color: #f5f7fb;
+}
+
+/* ---- Cards de inicio ---- */
+.home-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 16px !important;
+    background: #ffffff;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ---- Saludo card ---- */
+.saludo-card {
+    border-radius: 12px !important;
+    border-left: 4px solid #0d6efd !important;
+    background: #ffffff;
+    transition: transform 0.15s ease;
+}
+
+.saludo-card:hover {
+    transform: translateX(4px);
+}
+
+.saludo-avatar {
+    flex-shrink: 0;
+}
+
+/* ---- Tabla ---- */
+.table th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    border-bottom: none !important;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.table td {
+    font-size: 0.875rem;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-color: #f0f0f0;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: #f0f5ff;
+}
+
+/* ---- Login card ---- */
+.card.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+    .sidebar {
+        height: auto;
+    }
+
+    .nav-scrollable {
+        height: auto;
+    }
+
+    .top-row {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+}
+
+/* ---- Error UI ---- */
+#blazor-error-ui {
+    z-index: 1000;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    float: right;
+}

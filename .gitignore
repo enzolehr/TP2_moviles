@@ -1,0 +1,52 @@
+## .gitignore para proyecto .NET / Blazor WebAssembly
+
+# Binarios y compilados
+bin/
+obj/
+out/
+
+# Archivos de usuario de Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.userprefs
+
+# Archivos de NuGet
+*.nupkg
+*.snupkg
+**/packages/
+!**/packages/build/
+*.nuspec
+
+# Publicación
+publish/
+**/publish/
+
+# Archivos de configuración local
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de cobertura de código
+coverage/
+*.coverage
+*.coveragexml
+TestResults/
+
+# Archivos de log
+*.log
+logs/
+
+# Node / npm (si aplica)
+node_modules/
+npm-debug.log
+
+# Caché de Blazor WebAssembly
+wwwroot/_framework/

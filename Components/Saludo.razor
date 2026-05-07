@@ -1,0 +1,21 @@
+@* Componente reutilizable Saludo — recibe un parámetro Nombre *@
+
+<div class="card border-0 shadow-sm mb-3 saludo-card">
+    <div class="card-body d-flex align-items-center gap-3">
+        <div class="saludo-avatar">
+            <i class="bi bi-person-circle fs-2 text-primary"></i>
+        </div>
+        <div>
+            <h4 class="card-title mb-0 text-primary">
+                Bienvenido al sistema, <strong>@Nombre</strong>.
+            </h4>
+            <small class="text-muted">Sesión iniciada correctamente</small>
+        </div>
+    </div>
+</div>
+
+@code {
+    /// <summary>Nombre del usuario a saludar.</summary>
+    [Parameter]
+    public string Nombre { get; set; } = "Usuario";
+}

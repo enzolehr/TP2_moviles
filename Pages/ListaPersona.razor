@@ -1,0 +1,93 @@
+@page "/lista-personas"
+
+<PageTitle>Lista de Personas — TP N°2</PageTitle>
+
+<div class="container py-4">
+
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <i class="bi bi-people-fill fs-3 text-primary"></i>
+        <div>
+            <h2 class="mb-0 fw-bold">Lista de Personas</h2>
+            <small class="text-muted">@personas.Count personas registradas</small>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-primary">
+                        <tr>
+                            <th class="ps-4">#</th>
+                            <th>Foto</th>
+                            <th>Nombre Completo</th>
+                            <th>Email</th>
+                            <th>Domicilio</th>
+                            <th>Fecha de Nacimiento</th>
+                            <th>Edad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var persona in personas)
+                        {
+                            <tr>
+                                <td class="ps-4 text-muted fw-semibold">@persona.Id</td>
+                                <td>
+                                    <img src="@persona.RutaImagen"
+                                         alt="Foto de @persona.NombreCompleto"
+                                         class="rounded-circle border"
+                                         width="45"
+                                         height="45"
+                                         style="object-fit:cover;" />
+                                </td>
+                                <td class="fw-semibold">@persona.NombreCompleto</td>
+                                <td>
+                                    <a href="mailto:@persona.Email" class="text-decoration-none">
+                                        @persona.Email
+                                    </a>
+                                </td>
+                                <td class="text-muted">@persona.Domicilio</td>
+                                <td>@persona.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <span class="badge bg-primary-subtle text-primary fw-semibold">
+                                        @CalcularEdad(persona.FechaNacimiento) años
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private List<Persona> personas = new();
+
+    protected override void OnInitialized()
+    {
+        personas = new List<Persona>
+        {
+            new Persona { Id = 1,  NombreCompleto = "María García",       Email = "maria.garcia@mail.com",     Domicilio = "Av. Corrientes 1234, CABA",      FechaNacimiento = new DateTime(1992, 3, 15),  RutaImagen = "images/avatar.png" },
+            new Persona { Id = 2,  NombreCompleto = "Carlos Rodríguez",   Email = "carlos.rodriguez@mail.com", Domicilio = "Belgrano 456, Córdoba",          FechaNacimiento = new DateTime(1988, 7, 22),  RutaImagen = "images/avatar.png" },
+            new Persona { Id = 3,  NombreCompleto = "Ana Martínez",       Email = "ana.martinez@mail.com",     Domicilio = "San Martín 789, Rosario",        FechaNacimiento = new DateTime(1995, 11, 5),  RutaImagen = "images/avatar.png" },
+            new Persona { Id = 4,  NombreCompleto = "Luis López",         Email = "luis.lopez@mail.com",       Domicilio = "Mitre 321, Mendoza",             FechaNacimiento = new DateTime(1990, 1, 30),  RutaImagen = "images/avatar.png" },
+            new Persona { Id = 5,  NombreCompleto = "Sofía Fernández",    Email = "sofia.fernandez@mail.com",  Domicilio = "Urquiza 654, Santa Fe",          FechaNacimiento = new DateTime(1998, 6, 18),  RutaImagen = "images/avatar.png" },
+            new Persona { Id = 6,  NombreCompleto = "Diego González",     Email = "diego.gonzalez@mail.com",   Domicilio = "Rivadavia 987, La Plata",        FechaNacimiento = new DateTime(1985, 9, 7),   RutaImagen = "images/avatar.png" },
+            new Persona { Id = 7,  NombreCompleto = "Valentina Torres",   Email = "valentina.torres@mail.com", Domicilio = "Independencia 111, Tucumán",     FechaNacimiento = new DateTime(2000, 2, 14),  RutaImagen = "images/avatar.png" },
+            new Persona { Id = 8,  NombreCompleto = "Martín Pérez",       Email = "martin.perez@mail.com",     Domicilio = "Salta 222, Neuquén",             FechaNacimiento = new DateTime(1993, 12, 25), RutaImagen = "images/avatar.png" },
+            new Persona { Id = 9,  NombreCompleto = "Lucía Ramírez",      Email = "lucia.ramirez@mail.com",    Domicilio = "Moreno 333, Mar del Plata",      FechaNacimiento = new DateTime(1996, 4, 9),   RutaImagen = "images/avatar.png" },
+            new Persona { Id = 10, NombreCompleto = "Facundo Herrera",    Email = "facundo.herrera@mail.com",  Domicilio = "Lavalle 444, Santa Rosa",        FechaNacimiento = new DateTime(1991, 8, 3),   RutaImagen = "images/avatar.png" },
+        };
+    }
+
+    private int CalcularEdad(DateTime fechaNacimiento)
+    {
+        var hoy = DateTime.Today;
+        var edad = hoy.Year - fechaNacimiento.Year;
+        if (fechaNacimiento.Date > hoy.AddYears(-edad)) edad--;
+        return edad;
+    }
+}
